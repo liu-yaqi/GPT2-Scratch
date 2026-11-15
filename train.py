@@ -78,7 +78,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--wandb-project", type=str, default="cs336-basics")
 
     # 
-    parser.add_argument("--gen-prompt", type=str, default="last year, i went to a ")
+    # parser.add_argument("--gen-prompt", type=str, default="last year, i went to a ")
 
     # 
     parser.add_argument(
@@ -131,7 +131,7 @@ def infinite_loader(loader):
     """
     epoch = 0
     while True:
-        for step_in_epoch, batch in enumerate(loader):   # 每个 epoch 自动重建迭代器 ✅
+        for step_in_epoch, batch in enumerate(loader):   # 每个 epoch 自动重建迭代器
             yield batch, epoch, step_in_epoch
         epoch += 1
 
