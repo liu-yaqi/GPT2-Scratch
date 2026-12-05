@@ -1,13 +1,12 @@
 # GPT-2 124M 复现（FineWeb-Edu + SwiGLU + RoPE）
 
-本项目受 Andrej Karpathy 的 nanoGPT 视频 [Let's reproduce GPT-2 (124M)](https://www.youtube.com/watch?v=l8pRSuU81PU) 启发，从零训练一个 GPT-2 级语言模型。
+本项目受 Andrej Karpathy 的 nanoGPT 视频 [Let's reproduce GPT-2 (124M)](https://www.youtube.com/watch?v=l8pRSuU81PU) 启发，从零训练一个 GPT-2 124M 语言模型。
 
 与原始 GPT-2 124M 的主要差异在于：
-
-- **MLP 替换为 SwiGLU**（`d_ff` 按 2/3 缩放为 2048，保持 FFN 参数量与标准 MLP 相当）
-- **位置编码替换为 RoPE**（移除绝对位置嵌入 `wpe`）
-- **LayerNorm 替换为 RMSNorm**
-- **未使用 weight tying**（`lm_head` 与 `token_embedding` 参数独立），使得模型实际参数量为 **162M**
+- MLP 替换为 SwiGLU（`d_ff` 按 2/3 缩放为 2048，保持 FFN 参数量与标准 MLP 相当）
+- 位置编码替换为 RoPE（移除绝对位置嵌入 `wpe`）
+- LayerNorm 替换为 RMSNorm
+- 未使用 weight tying（`lm_head` 与 `token_embedding` 参数独立），使得模型实际参数量为 **162M**
 
 训练数据为 FineWeb-Edu。训练 **4.45B tokens**（约 272k 步）后，HellaSwag **`acc_norm` 达到0.3048，稳定在0.30之上**，超过 GPT-2 124M 官方基准（`acc_norm` = 0.2945）。在 4.45B tokens 时 `acc_norm` 仍处于上升趋势，继续训练性能仍会提升。
 
