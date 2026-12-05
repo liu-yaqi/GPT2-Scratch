@@ -25,7 +25,7 @@ FineWeb-Edu 数据集，使用 GPT-2 tiktoken 分词，由 Andrej Karpathy 预�
 - 单个 shard 约 **191 MiB**，包含约 **1 亿 tokens**
 - 训练集使用 `edu_fineweb_train_*.bin` 分片，验证集使用 `edu_fineweb_val_000000.bin`（约 1 亿 tokens）
 
-可以先下载少量 shard 跑通流程，再按需扩展。使用 `edu_fineweb_wget.sh` 批量下载：
+可以先下载少量 shard 跑通流程，再按需扩展。切换到data目录，使用 `edu_fineweb_wget.sh` 批量下载：
 
 ```bash
 bash edu_fineweb_wget.sh
@@ -39,7 +39,6 @@ bash edu_fineweb_wget.sh
 |:---|:---|:---|:---|:---|
 | **训练内验证** | `edu_fineweb_val_000000.bin` | ~100M tokens | `valid_loss` / `valid_ppl` | — |
 | **常识推理基准** | [`Rowan/hellaswag`](https://huggingface.co/datasets/Rowan/hellaswag)（validation 划分） | 10,042 条 | `acc` / `acc_norm` | GPT-2 124M `acc_norm` = **0.2945** |
-| **定性生成** | 自选文章开头 prompt | 不适用 | 人工判读 | — |
 
 其中 HellaSwag 采用 **Completion 风格**评估：`evaluate_hellaswag` 函数遍历全部 10,042 条数据，按候选结尾的总损失（`sum_loss`）和平均损失（`avg_loss`）分别判定，得到 `acc` 与 `acc_norm` 两个指标。
 
